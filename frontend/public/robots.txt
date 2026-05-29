@@ -1,0 +1,14 @@
+# CloudSoft Technology — robots.txt
+# https://cloudsofttechnology.in
+
+User-agent: *
+Allow: /
+
+# Block internal/private sections from indexing
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /candidate-portal
+Disallow: /api/
+
+# Sitemap
+Sitemap: https://cloudsofttechnology.in/sitemap.xml

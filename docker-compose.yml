@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════
+# CloudSoft Technology — Docker Compose
+# ═══════════════════════════════════════════
+# Usage:
+#   docker compose up -d            # Start all services
+#   docker compose down             # Stop all services
+#   docker compose logs -f app      # Tail app logs
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: cloudsoft-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloudsoft-app
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      NODE_ENV: production
+      PORT: 8081
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DB_NAME: cloudsoft_technology
+      AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:-change-me-in-production-use-a-64-char-random-string}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8081}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8081/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  mongodb_data:
+    driver: local
