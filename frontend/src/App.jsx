@@ -10,12 +10,19 @@ import { ContactPage } from "./pages/ContactPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HomePage } from "./pages/HomePage";
 import { ImpactPage } from "./pages/ImpactPage";
+import { IndustriesPage } from "./pages/IndustriesPage";
+import { InsightsPage } from "./pages/InsightsPage";
+import { InvestorRelationsPage } from "./pages/InvestorRelationsPage";
 import { JobDetailPage } from "./pages/JobDetailPage";
+import { LeadershipPage } from "./pages/LeadershipPage";
 import { NewsroomPage } from "./pages/NewsroomPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PartnersPage } from "./pages/PartnersPage";
+import { PlatformsPage } from "./pages/PlatformsPage";
 import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { SolutionsPage } from "./pages/SolutionsPage";
+import { SustainabilityPage } from "./pages/SustainabilityPage";
 import { TeamPage } from "./pages/TeamPage";
 import { TermsPage } from "./pages/TermsPage";
 
@@ -38,10 +45,17 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/solutions" element={<SolutionsPage />} />
+          <Route path="/industries" element={<IndustriesPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/careers/:jobId" element={<JobDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/leadership" element={<LeadershipPage />} />
+          <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/platforms" element={<PlatformsPage />} />
+          <Route path="/sustainability" element={<SustainabilityPage />} />
+          <Route path="/investor-relations" element={<InvestorRelationsPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/newsroom" element={<NewsroomPage />} />
           <Route path="/impact" element={<ImpactPage />} />

@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════
-# CloudSoft Technology — Docker Compose
+# CloudSoft Technology — Docker Compose (PHP)
 # ═══════════════════════════════════════════
 # Usage:
 #   docker compose up -d            # Start all services
@@ -13,6 +13,9 @@ services:
     restart: unless-stopped
     ports:
       - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-secure-password-here}
     volumes:
       - mongodb_data:/data/db
     healthcheck:
@@ -31,9 +34,9 @@ services:
     ports:
       - "8081:8081"
     environment:
-      NODE_ENV: production
+      APP_ENV: production
       PORT: 8081
-      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_URI: mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-secure-password-here}@mongodb:27017/?authSource=admin
       MONGODB_DB_NAME: cloudsoft_technology
       AUTH_TOKEN_SECRET: ${AUTH_TOKEN_SECRET:-change-me-in-production-use-a-64-char-random-string}
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8081}
@@ -46,6 +49,11 @@ services:
       timeout: 10s
       retries: 3
       start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
 
 volumes:
   mongodb_data:

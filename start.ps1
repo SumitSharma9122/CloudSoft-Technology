@@ -27,17 +27,21 @@ Write-Host "[2/4] Building frontend for production..." -ForegroundColor Yellow
 npm.cmd run build
 if ($LASTEXITCODE -ne 0) { throw "Frontend build failed." }
 
-# Step 3: Install backend dependencies
-Write-Host "[3/4] Installing backend dependencies..." -ForegroundColor Yellow
+# Step 3: Install backend PHP dependencies
+Write-Host "[3/4] Installing backend PHP dependencies..." -ForegroundColor Yellow
 Set-Location "$root\backend"
-if (-not (Test-Path "node_modules")) {
-    npm.cmd ci --production
+if (-not (Test-Path "vendor")) {
+    composer.phar install --no-dev --optimize-autoloader --no-interaction 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        # Try without .phar extension
+        composer install --no-dev --optimize-autoloader --no-interaction
+    }
 } else {
     Write-Host "       Already installed." -ForegroundColor Gray
 }
 
-# Step 4: Start production server
-Write-Host "[4/4] Starting production server..." -ForegroundColor Green
+# Step 4: Start PHP built-in server
+Write-Host "[4/4] Starting PHP development server..." -ForegroundColor Green
 Write-Host ""
 Write-Host "  Application: http://localhost:8081" -ForegroundColor White
 Write-Host "  API Health:  http://localhost:8081/api/health" -ForegroundColor White
@@ -46,5 +50,5 @@ Write-Host ""
 Write-Host "  Press Ctrl+C to stop the server." -ForegroundColor Gray
 Write-Host ""
 
-$env:NODE_ENV = "production"
-node index.js
+$env:APP_ENV = "production"
+php -S localhost:8081 -t "$root\backend\public"
